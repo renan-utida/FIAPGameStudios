@@ -14,6 +14,10 @@ public class Player {
         this.score += points;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public int getScore() {
         return score;
     }
