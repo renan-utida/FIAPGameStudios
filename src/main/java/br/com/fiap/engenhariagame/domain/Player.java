@@ -11,7 +11,7 @@ public class Player {
     }
 
     public void addScore(int points) {
-        // Implementar
+        this.score += points;
     }
 
     public int getScore() {
