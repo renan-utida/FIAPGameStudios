@@ -8,7 +8,7 @@ public class ScoreService {
         player.addScore(points);
     }
 
-    public void applyScore(Player player){
+    public void applyPenalty(Player player){
         player.addScore(-5);
     }
 

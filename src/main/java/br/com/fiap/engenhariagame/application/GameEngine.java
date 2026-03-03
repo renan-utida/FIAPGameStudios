@@ -2,14 +2,14 @@ package br.com.fiap.engenhariagame.application;
 
 import br.com.fiap.engenhariagame.domain.Mission;
 import br.com.fiap.engenhariagame.domain.Player;
-import br.com.fiap.engenhariagame.service.BasicMissionValidatorService;
+import br.com.fiap.engenhariagame.service.MissionValidatorService;
 
 public class GameEngine {
 
-    private BasicMissionValidatorService validator;
+    private MissionValidatorService validator;
 
-    public GameEngine() {
-        this.validator = new BasicMissionValidatorService();
+    public GameEngine(MissionValidatorService validator) {
+        this.validator = validator;
     }
 
     public boolean executeMission(Player player, Mission mission) {
