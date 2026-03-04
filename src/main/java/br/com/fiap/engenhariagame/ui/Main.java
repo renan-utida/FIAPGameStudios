@@ -15,17 +15,27 @@ public class Main {
         Mission mission2 = new Mission("Implementar API", 7);
         Mission mission3 = new Mission("Deploy em Produção", 6);
 
-        // Usando validador para tarefa básica (dificuldade <= 5)
+        System.out.println("=== ENGENHARIA GAME 🎮 ===\n");
+
+        System.out.println("Validador Básico (dificuldade <= 5)");
         GameEngine basicEngine = new GameEngine(new BasicMissionValidatorService());
-        System.out.println("=== Validador Básico ===");
-        System.out.println("Missão 1: " + basicEngine.executeMission(player, mission1));
-        System.out.println("Missão 2: " + basicEngine.executeMission(player, mission2));
+        printMissionResult(basicEngine.executeMission(player, mission1), mission1, player);
+        printMissionResult(basicEngine.executeMission(player, mission2), mission2, player);
 
-        // Usando validador para tarefa avançada (dificuldade par)
         GameEngine advancedEngine = new GameEngine(new AdvancedMissionValidatorService());
-        System.out.println("\n=== Validador Avançado ===");
-        System.out.println("Missão 3: " + advancedEngine.executeMission(player, mission3));
+        System.out.println("\nValidador Avançado (dificuldade par)");
+        printMissionResult(advancedEngine.executeMission(player, mission3), mission3, player);
 
-        System.out.println("\nPontuação final de " + player.getName() + ": " + player.getScore());
+        System.out.println("\nJogador : " + player.getName());
+        System.out.println("Pontuação Final: " + player.getScore() + " pts");
+    }
+
+    private static void printMissionResult(boolean success, Mission mission, Player player) {
+        String status = success ? "Sucesso!" : "Falhou! ";
+        String pontos = success ? "+" + (mission.getDifficulty() * 10) + " pts" : "-5 pts";
+        System.out.println(status + " | Missão: " + mission.getName() +
+                " | Dificuldade: " + mission.getDifficulty() +
+                " | Pontos: " + pontos +
+                " | Score atual: " + player.getScore());
     }
 }
